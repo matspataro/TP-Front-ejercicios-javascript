@@ -2,7 +2,7 @@
 
 function calcularAreaRectangulo(base, altura) {
     if (base < 0 || altura < 0) {
-        return console.log("Los valores ingresados deben ser positivos");
+        return "Los valores ingresados deben ser positivos";
     }
     return base*altura;
 }
@@ -30,19 +30,31 @@ function contarVocales(string) {
 }
 
 /*** ENCONTRAR EL PALINDROMO ***/
-/*
+
 function esPalindromo(string) {
-    let stringNormalizado = string.trim();
-    for (var i = 0; i < string.length; i++) {
-        if();
+    let stringNormalizado = string.trim().toLowerCase();
+    let stringReverso = "";
+    for (var i = stringNormalizado.length - 1; i >= 0; i--) {
+        stringReverso += stringNormalizado[i];
     }
-}*/
+
+    if(stringNormalizado === stringReverso) {
+        return `${string} es un palíndromo`;
+    } else {
+        return `${string} no es un palíndromo`;
+    }
+}
 
 /*** EDAD PERRO EN AÑOS HUMANOS ***/
 
-function edadCanina(edadPerro) {
-    let edadHumana = edadPerro * 7;
-    return `Tu perro tiene ${edadHumana} años humanos`
+function edadCanina() {
+    const edadPerro = parseInt(prompt("Ingresá la edad de tu perro:"));
+    if (edadPerro < 0 || edadPerro.isNan()) {
+        console.log("Los valores ingresados no son válidos");
+        return;
+    }
+    const edadHumana = edadPerro * 7;
+    console.log(`Tu perro tiene ${edadHumana} años humanos`);
 }
 
 /*** CONVERTIR LA PRIMERA LETRA EN MAYUSCULA ***/
@@ -51,18 +63,14 @@ function capitalizarPalabras(string) {
     let palabras = string.split(" ");
     let palabrasCapitalizadas = palabras.map(palabra => 
         palabra.charAt(0).toUpperCase() + palabra.slice(1));
-    let stringFinal = "";
-    for (var i = 0; i < palabrasCapitalizadas.length; i++) {
-        stringFinal = stringFinal + palabrasCapitalizadas[i] + " ";
-    }
-    return stringFinal;
+    return palabrasCapitalizadas.join(" ");
 }
 
 /*** GENERAR LOS PRIMEROS N NUMEROS DE FIBONACCI ***/
 
 function fibonacci(n) {
     if (n < 0) {
-        return console.log("Los valores ingresados deben ser positivos");
+        return "Los valores ingresados deben ser positivos";
     }
 
     let arrayFibonacci = [0, 1];
@@ -91,9 +99,7 @@ function listarProductos() {
 
 function mostrarNombres() {
     console.log("Listado de nombres de los productos\n");
-    const arrayNombres = productos.map(p => {
-        arrayNombres.push(p.nombre);
-    })
+    const arrayNombres = productos.map(p => p.nombre);
     console.log(arrayNombres);
 }
 
@@ -151,16 +157,24 @@ function listarEstudiantes() {
 function mostrarNombresYPromedio() {
     console.log("Listado de nombres de los estudiantes y su promedio\n");
     const arrayNombresYPromedio = estudiantes.map(e => {
-        arrayNombresYPromedio.push(e.nombre);
-    })
+        const sumaEstudiante = e.calificaciones.reduce((acumulador, calificacion) => {
+            return acumulador + calificacion;
+        }, 0);
+        const promedioEstudiante = sumaEstudiante / e.calificaciones.length;
+        return {nombre: e.nombre, promedio: promedioEstudiante}
+    });
     console.log(arrayNombresYPromedio);
 }
 
 function filtrarEstudiantes(promedio) {
     console.log("Listado de estudiantes seleccionados según promedio\n");
-    const estudiantesFiltrados = estudiantes.filter(
-        e => e.calificaciones > promedio
-    );
+    const estudiantesFiltrados = estudiantes.filter(e => {
+        const sumaEstudiante = e.calificaciones.reduce((acumulador, calificacion) => {
+            return acumulador + calificacion;
+        }, 0);
+        const promedioEstudiante = sumaEstudiante / e.calificaciones.length;
+        return promedioEstudiante > promedio;
+    });
 
     if (estudiantesFiltrados.length > 0) {
         console.log(estudiantesFiltrados);
@@ -169,7 +183,7 @@ function filtrarEstudiantes(promedio) {
     }
 }
 
-function encontrarProductoPorId(nombre) {
+function encontrarEstudiantePorNombre(nombre) {
     console.log("Estudiante seleccionado\n");
     
     const estudiante = estudiantes.find(e => e.nombre === nombre);
@@ -205,19 +219,17 @@ const peliculas = [
 function listarPeliculas() {
     console.log("Peliculas\n");
     peliculas.forEach(p => {
-        console.log(`Nombre: ${p.titulo} - Edad: ${p.año}`);
+        console.log(`Nombre: ${p.titulo} - Año: ${p.año}`);
     });
 }
 
 function mostrarTitulosMayusculas() {
     console.log("LISTADO DE PELICULAS\n");
-    const TitulosMayusculas = peliculas.map(p => {
-        TitulosMayusculas.push(p.titulo.toUpperCase());
-    })
-    console.log(TitulosMayusculas);
+    const titulosMayusculas = peliculas.map(p => p.titulo.toUpperCase())
+    console.log(titulosMayusculas);
 }
 
-function filtrarEstudiantes(genero, rating) {
+function filtrarPeliculas(genero, rating) {
     console.log("Listado de películas seleccionadas\n");
     const peliculasFiltradas = peliculas.filter(
         p => p.genero === genero && p.rating > rating
@@ -230,7 +242,7 @@ function filtrarEstudiantes(genero, rating) {
     }
 }
 
-function encontrarProductoPorId(añoEstreno) {
+function encontrarPeliculasAñoEstreno(añoEstreno) {
     console.log("Pelicula seleccionado\n");
     
     const pelicula = peliculas.find(p => p.año === añoEstreno);
@@ -251,5 +263,5 @@ function calcularDuracionTotal() {
 
     const horas = Math.floor(sumaDuracionMinutos/60);
     const minutos = sumaDuracionMinutos % 60;
-    console.log(`Horas: ${horas} Minutos: ${minutos}`);
+    console.log(`Duración total: ${horas}h ${minutos}min`);
 }
